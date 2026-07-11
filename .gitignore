@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.example
+
+# Backend (Maven / Java)
+dispatchcore-backend/target/
+*.class
+*.log
+
+# Frontend (Node)
+dispatchcore-frontend/node_modules/
+dispatchcore-frontend/dist/
+npm-debug.log*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+#docs
+docs 
+APPLY_INSTRUCTIONS.md
+CHANGELOG.md
+claude.md
+setup.md
+UI-spec.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local upload volume contents (the directory structure is tracked, the
+# uploaded files themselves are not)
+dispatchcore-backend/uploads/*
+!dispatchcore-backend/uploads/.gitkeep
+!dispatchcore-backend/uploads/products/
