@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dispatchcore-backend
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:dispatchcore}?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:dispatchcore}
+    password: ${DB_PASSWORD:dispatchcore}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # No Flyway/Liquibase in this project — confirmed, ADR-005.
+      # Schema is managed via Hibernate ddl-auto for the lifetime of this build.
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Ensures a request to a URL with no matching controller throws
+  # NoHandlerFoundException (caught by GlobalExceptionHandler and mapped to a
+  # clean 404) instead of being silently absorbed by the static-resource
+  # handler — see GlobalExceptionHandler.handleNoHandlerFound for why this
+  # matters (a real bug caught by SecurityBoundaryTest: without this pair of
+  # properties, an unmatched route could fall through in ways that produced
+  # a 500 instead of a 404).
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# Placeholders for config that arrives in later milestones —
+# declared here now so application.yml doesn't need restructuring later,
+# but nothing reads these yet (no code depends on them until their milestone).
+jwt:
+  secret: ${JWT_SECRET:}
+  access-expiry-minutes: ${JWT_ACCESS_EXPIRY_MIN:30}
+  refresh-expiry-days: ${JWT_REFRESH_EXPIRY_DAYS:7}
+
+app:
+  uploads:
+    dir: ${UPLOADS_DIR:/app/uploads/products}
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    from: ${MAIL_FROM:no-reply@dispatchcore.local}

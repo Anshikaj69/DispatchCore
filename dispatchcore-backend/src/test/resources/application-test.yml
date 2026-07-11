@@ -1,0 +1,32 @@
+# Test-only profile — H2 in-memory database.
+# Exists purely so the automated test suite (@DataJpaTest, service tests) can run
+# without a live MySQL instance. Production config (application.yml) remains
+# MySQL-only and is never affected by this file. Activate with:
+#   mvn test -Dspring.profiles.active=test
+# or by annotating test classes with @ActiveProfiles("test").
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:dispatchcore_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+
+jwt:
+  secret: test-secret-not-for-production-use-only
+  access-expiry-minutes: 30
+  refresh-expiry-days: 7
+
+app:
+  uploads:
+    dir: /tmp/dispatchcore-test-uploads
+  mail:
+    host: localhost
+    port: 1025
+    from: no-reply@dispatchcore.local
